@@ -10,7 +10,7 @@ connectDB();
 
 // Middleware
 app.use(cors({
-  origin: ['http://localhost:5173', 'https://minipro-omega.vercel.app/']
+  origin: ['http://localhost:5173', 'https://minipro-omega.vercel.app', /\.vercel\.app$/]
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
