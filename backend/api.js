@@ -2,7 +2,7 @@
 // src/api.js - Full API service for PerformOS
 // ============================================================
 
-const BASE_URL = 'http://localhost:5000/api';
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const getToken = () => localStorage.getItem('performos_token');
 const setToken = (t) => localStorage.setItem('performos_token', t);
