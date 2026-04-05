@@ -32,7 +32,24 @@ app.use('/api/dashboard',  require('./routes/dashboard'));
 app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'PerformOS API is running 🚀', timestamp: new Date() });
 });
-
+app.get('/api/seed', async (req, res) => {
+  try {
+    const bcrypt = require('bcryptjs');
+    const User = require('./models/User');
+    await User.deleteMany({});
+    await User.create({
+      name: 'Admin User',
+      email: 'admin@performos.com',
+      password: await bcrypt.hash('admin123', 10),
+      role: 'admin',
+      department: 'Management',
+      position: 'Administrator'
+    });
+    res.json({ success: true, message: 'Admin created! Email: admin@performos.com, Password: admin123' });
+  } catch(e) {
+    res.status(500).json({ error: e.message });
+  }
+});
 // 404 handler
 app.use((req, res) => {
   res.status(404).json({ success: false, message: `Route ${req.originalUrl} not found` });
