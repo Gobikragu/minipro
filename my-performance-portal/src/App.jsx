@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import LoginPage from './Loginpage'
-import AdminDashboard from './Admindashboard'
+import AdminDashboard from './AdminDashboard'
 import EmployeeDashboard from './Employeedashboard'
 import { getUser, authAPI } from './api'
 
