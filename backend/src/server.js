@@ -34,16 +34,21 @@ app.get('/api/health', (req, res) => {
 });
 app.get('/api/seed', async (req, res) => {
   try {
-    const bcrypt = require('bcryptjs');
     const User = require('./models/User');
     await User.deleteMany({});
-    await User.create({
-      name: 'Admin User',
+    const admin = new User({
+      name: 'System Administrator',
       email: 'admin@performos.com',
-      password: await bcrypt.hash('admin123', 10),
-      role: 'admin'
+      password: 'Admin@123',
+      role: 'admin',
+      department: 'Engineering',
+      designation: 'Administrator',
+      status: 'Active',
+      performance: 100,
+      avatar: 'SA',
     });
-    res.json({ success: true, message: 'Admin created! Email: admin@performos.com Password: admin123' });
+    await admin.save();
+    res.json({ success: true, message: 'Admin created! Email: admin@performos.com | Password: Admin@123' });
   } catch(e) {
     res.status(500).json({ error: e.message });
   }
