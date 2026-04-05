@@ -41,11 +41,9 @@ app.get('/api/seed', async (req, res) => {
       name: 'Admin User',
       email: 'admin@performos.com',
       password: await bcrypt.hash('admin123', 10),
-      role: 'admin',
-      department: 'Management',
-      position: 'Administrator'
+      role: 'admin'
     });
-    res.json({ success: true, message: 'Admin created! Email: admin@performos.com, Password: admin123' });
+    res.json({ success: true, message: 'Admin created! Email: admin@performos.com Password: admin123' });
   } catch(e) {
     res.status(500).json({ error: e.message });
   }
